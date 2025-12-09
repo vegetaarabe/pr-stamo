@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Visor PDF — Simulación préstamo</title>
+  <style>
+    :root{--bg:#f6f8fa;--card:#fff;--accent:#0b5fff}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    .wrap{min-height:100%;display:flex;flex-direction:column}
+    header{background:linear-gradient(90deg,#ffffff, #eef4ff);padding:18px 20px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+    header h1{margin:0;font-size:18px}
+    main{flex:1;display:grid;grid-template-columns:1fr 380px;gap:18px;padding:18px;align-items:stretch;background:var(--bg)}
+    .viewer{background:var(--card);border-radius:12px;padding:10px;box-shadow:0 6px 20px rgba(12,20,40,.06);overflow:hidden}
+    iframe,embed,object{width:100%;height:calc(100vh - 150px);border:0}
+    aside{height:fit-content}
+    .card{background:var(--card);border-radius:10px;padding:14px;box-shadow:0 6px 18px rgba(12,20,40,.04)}
+    a.button{display:inline-block;padding:10px 14px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none}
+    small{color:#666}
+    @media (max-width:900px){main{grid-template-columns:1fr;};iframe{height:60vh}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Visor PDF — "Simulación préstamo bankiter"</h1>
+    </header>
+
+    <main>
+      <div class="viewer">
+        <!-- Cambia el nombre del archivo PDF aquí si lo renombraste -->
+        <!-- Se recomienda usar nombres sin espacios ni caracteres especiales: simulacion_prestamo_bankinter.pdf -->
+        <div id="pdfContainer">
+          <iframe id="pdfFrame" src="simulacion_prestamo_bankinter.pdf" title="Simulación préstamo" loading="lazy"></iframe>
+        </div>
+
+        <noscript>
+          <p style="padding:12px">Para ver el PDF necesitas tener JavaScript activado o usar un navegador con visor PDF incorporado. Puedes <a href="simulacion_prestamo_bankinter.pdf">descargar el PDF aquí</a>.</p>
+        </noscript>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3>Acciones rápidas</h3>
+          <p><a class="button" id="openNew" href="simulacion_prestamo_bankinter.pdf" target="_blank" rel="noopener">Abrir en nueva pestaña</a></p>
+          <p style="margin-top:8px"><a href="simulacion_prestamo_bankinter.pdf" download>Descargar PDF</a></p>
+          <hr style="margin:12px 0">
+          <h4>Consejos de hosting</h4>
+          <ul>
+            <li>Sirve ambos archivos (index.html + PDF) desde el mismo servidor/webroot.</li>
+            <li>Evita espacios y caracteres especiales en el nombre del PDF (usa _ o -).</li>
+            <li>Si subes a GitHub Pages, pon ambos archivos en la rama <code>gh-pages</code> o en <code>main</code> y tu PDF será accesible públicamente.</li>
+          </ul>
+          <hr style="margin:12px 0">
+          <small>Si necesitas un visor más completo (navegación por páginas, búsqueda, zoom), puedo incluir la versión con <strong>PDF.js</strong>.</small>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // Comprueba si el iframe falló en cargar (algunos navegadores bloquean PDFs embebidos)
+    const frame = document.getElementById('pdfFrame');
+    frame.addEventListener('load', ()=>{
+      // Si el contenido del iframe no tiene documento (cross-origin), no podemos inspeccionarlo.
+      // Aquí solo mostramos un pequeño log en consola.
+      console.log('Iframe cargado');
+    });
+
+    // Mantener el enlace "Abrir en nueva pestaña" apuntando al PDF real
+    document.getElementById('openNew').href = 'simulacion_prestamo_bankinter.pdf';
+  </script>
+</body>
+</html>
